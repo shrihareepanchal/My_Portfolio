@@ -3,8 +3,8 @@
 
 <head>
 
-	<link rel="icon" href="images/MyPhoto-cropped.jpeg" type="jpeg">
-	<title>Nachiket Shinde Portfolio</title>
+	<link rel="icon" href="images/MyPhoto-cropped.png" type="jpeg">
+	<title>Shriharee Panchal Portfolio</title>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -28,24 +28,25 @@
 
 
 	<style>
-		.slideshow {
-			position: relative;
-			width: 100%;
-			height: 100vh;
-			/* Adjust as needed */
-			overflow: hidden;
-		}
+		.profile-photo {
+    	position: absolute;   /* allow free positioning */
+    	top: 50%;             /* push from top */
+    	right: 50px;          /* adjust distance from right edge */
+    	transform: translateY(-50%);  /* center vertically */
+    	max-width: 320px;
+	}
 
-		.slide {
-			position: absolute;
-			width: 100%;
-			height: 100%;
-			background-size: cover;
-			background-position: center;
-			opacity: 0;
-			transition: opacity 1s ease-in-out;
-		}
-
+		.profile-photo img {
+    	width: 100%;
+    	height: auto;
+    	border-radius: 70%;            /* circular border */
+    	border: 4px solid #ffbd39;     /* yellow border */
+    	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+}
+	html {
+ 		scroll-behavior: smooth;
+  		scroll-padding-top: 80px;  /* adjust this to your navbar height */
+	}
 		.slide:nth-child(1) {
 			animation: slideshow 10s infinite;
 		}
@@ -161,6 +162,60 @@
 		.zoom-effect:hover {
 			transform: scale(1.1);
 		}
+
+		/* Skills Section Styles */
+		.skills-section {
+			background-color: #1a1f2e;
+			padding: 40px 0;
+			overflow: hidden;
+		}
+
+		.skills-slider {
+			display: flex;
+			animation: slide 30s linear infinite; /* Increased duration for more skills */
+			width: max-content;
+		}
+
+		.skill-item {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			width: 120px;
+			height: 150px;
+			background: rgba(0, 0, 0, 0.7);
+			border-radius: 10px;
+			box-shadow: 0 0 15px rgba(75, 0, 130, 0.3); /* Purple glow effect */
+			margin: 0 15px;
+			transition: transform 0.3s ease;
+		}
+
+		.skill-item:hover {
+			transform: scale(1.1);
+		}
+
+		.skill-logo {
+			width: 50px;
+			height: 50px;
+			margin-bottom: 10px;
+		}
+
+		.skill-item span {
+			color: #fff;
+			font-size: 14px;
+			text-align: center;
+			padding: 0 5px;
+			white-space: nowrap;
+		}
+
+		@keyframes slide {
+			0% { transform: translateX(0); }
+			100% { transform: translateX(-50%); } /* Adjusted for seamless looping with duplicated content */
+		}
+
+		.skills-slider:hover {
+			animation-play-state: paused;
+		}
 	</style>
 
 
@@ -171,7 +226,7 @@
 
 	<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
 		<div class="container">
-			<a class="navbar-brand" href="index.html">Nachiket Shinde</a>
+			<a class="navbar-brand" href="index.html">Shriharee Panchal</a>
 			<button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse"
 				data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
 				<span class="oi oi-menu"></span> Menu
@@ -181,8 +236,9 @@
 				<ul class="navbar-nav nav ml-auto">
 					<li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
 					<li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-					<li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
+					<li class="nav-item"><a href="#skills-section" class="nav-link"><span>Skills</span></a></li>
 					<li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
+					<li class="nav-item"><a href="#education-section" class="nav-link"><span>Education</span></a></li>
 					<li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
 				</ul>
 			</div>
@@ -195,37 +251,30 @@
 				<div class="container">
 					<div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end"
 						data-scrollax-parent="true">
-						<!-- <div class="one-third js-fullheight order-md-last img"
-							style="background-image:url(images/MyPhoto3.jpg);">
-							<div class="overlay"></div>
-						</div> -->
-						<div class="slideshow one-third js-fullheight order-md-last img">
-							<div class="slide" style="background-image: url('images/MyPhoto2.png');"></div>
-							<div class="slide" style="background-image: url('images/MyPhoto3.jpg');"></div>
+						<div class="profile-photo">
+    						<img src="images/MyPhoto3.jpg" alt="Profile Photo">
 						</div>
 
 						<div class="one-forth d-flex  align-items-center ftco-animate"
 							data-scrollax=" properties: { translateY: '70%' }">
 							<div class="text">
 								<span class="subheading">Hello!</span>
-								<h1 class="mb-4 mt-3">I'm <span>Nachiket Shinde</span></h1>
+								<h1 class="mb-4 mt-3">I'm <span>Shriharee Panchal</span></h1>
 
 								<!-- Element to contain animated typing -->
 								<span id="typing-animation"></span>
 
 								<script>
-
 									// Initialize the typing animation
 									const typingAnimationElement = document.getElementById('typing-animation');
 
 									// Create an array of typing text
 									const typingTexts = [
-										'Web Devlopment  ',
-										'Java  ',
-										'Python  ',
-										'AI & ML   ',
-										'C   ',
-
+										'AI & ML  ',
+										'Data Science  ',
+										'Data Analyst  ',
+										'Python Developer  ',
+										'AI Enthusiast  ',
 									];
 
 									// Create a function to display the typing animation for a given text
@@ -246,24 +295,43 @@
 
 									// Start the typing animation loop
 									playTypingAnimation(typingTexts[0]);
-
 								</script>
 
 								<br>
 								<br>
-								<h2>Computer Science and Engineering Student</h2>
-								<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-								<!-- <br> -->
-								<p><a href="https://www.linkedin.com/in/nachiket-shinde-a4b378276/"
-										class="btn btn-primary py-3 px-4">linkedin</a>
-									<!-- <a href="https://github.com/rishabhnmishra"
-										class="btn btn-white btn-outline-white py-3 px-4">My works</a> -->
-								</p>
+								<h2>Artificial Intelligence and Data Science Student</h2>
+								<p><ul class="ftco-footer-social list-unstyled d-flex justify-content-start align-items-center mb-0">
+										<li class="ftco-animate">
+											<a href="https://www.linkedin.com/in/shriharee-panchal-6413a8291" target="_blank">
+												<span class="icon-linkedin"></span>
+											</a>
+										</li>
+										<li class="ftco-animate">
+											<a href="https://github.com/shrihareepanchal" target="_blank">
+												<span class="icon-github"></span>
+											</a>
+										</li>
+										<li class="ftco-animate">
+											<a href="https://www.geeksforgeeks.org/user/shriharevnk/" target="_blank" style="background:#1a1a1a; border-radius:50%; width:45px; height:45px; display:flex; align-items:center; justify-content:center;">
+												<img src="https://img.icons8.com/color/48/000000/GeeksforGeeks.png" alt="GFG" style="width:22px; height:22px; filter:brightness(1) saturate(1) hue-rotate(0deg) sepia(1) saturate(1000%) hue-rotate(30deg);">
+											</a>
+										</li>
+										<li class="ftco-animate">
+											<a href="https://leetcode.com/u/shrihareepanchal/" target="_blank" style="background:#1a1a1a; border-radius:50%; width:45px; height:45px; display:flex; align-items:center; justify-content:center;">
+												<img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode" style="width:20px; height:20px; filter:invert(77%) sepia(91%) saturate(464%) hue-rotate(4deg) brightness(97%) contrast(95%);">
+											</a>
+										</li>
+								<div class="col-md-6 text-center ftco-animate">
+									<p><a href="https://drive.google.com/file/d/1vT2yi-CzcXGQs58qySYwqkYnQ4UwRkMg/view?usp=sharing"
+										class="btn btn-primary py-2 px-2">Download Resume</a></p>
+								</div>
+									</ul></p>
+									</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
+			</div
 		</div>
 	</section>
 
@@ -273,27 +341,21 @@
 		<div class="container">
 			<div class="row">
 				<div class="row d-flex align-items-stretch">
-					<!-- <div class="row d-flex"> -->
 					<div class="col-md-6 col-lg-5 d-flex">
 						<div class="img-about img d-flex align-items-stretch">
 							<div class="overlay">
 								<div class="row">
 									<div class="col-sm-6 col-md-5">
 										<div class="about-img">
-											<img src="images/MyPhoto-cropped.jpeg" class="img-fluid rounded b-shadow-a"
+											<img src="images/MyPhoto-cropped.png" class="img-fluid rounded b-shadow-a"
 												alt="">
 										</div>
 									</div>
-									<!-- Details next to profile image -->
 									<div class="col-sm-6 col-md-7">
 										<div class="about-info">
-											<p><span class="title-s">Name: </span> <span>Nachiket Shinde</span></p>
-											<p><span class="title-s">Collage: </span> <span>CSMSS Chh.Shahu College of
-													Engineering,
-												</span>
-											</p>
-
-											</p>
+											<p><span class="title-s">Name: </span> <span>Shriharee Panchal</span></p>
+											<p><span class="title-s">Collage: </span> <span>Maharashtra Institute of
+													Technology, Chhatrapati Sambhajinagar</span></p>
 											<p><span class="title-s">Address: </span> <span> Chh. Sambhajinagar,
 													Maharashtra, India</span></p>
 										</div>
@@ -302,27 +364,22 @@
 
 								<div class="skill-mf">
 									<p class="title-s">Skills</p>
-									<span>WEB DEVLOPMENT</span> <span class="pull-right">60%</span>
+									<span>PYTHON</span> <span class="pull-right">80%</span>
 									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 60%;"
+										<div class="progress-bar" role="progressbar" style="width: 80%;"
 											aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
 									</div>
-
-									<span>PYTHON</span> <span class="pull-right">80%</span>
+									<span>Machine Learning</span> <span class="pull-right">80%</span>
 									<div class="progress">
 										<div class="progress-bar" role="progressbar" style="width: 80%"
 											aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
 									</div>
-
-									<span>JAVA</span> <span class="pull-right">55%</span>
+									<span>Data Science</span> <span class="pull-right">60%</span>
 									<div class="progress">
 										<div class="progress-bar" role="progressbar" style="width: 55%"
 											aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
 									</div>
-
-
-
-									<span>Machine Learning</span> <span class="pull-right">30%</span>
+									<span>Software Developer</span> <span class="pull-right">50%</span>
 									<div class="progress">
 										<div class="progress-bar" role="progressbar" style="width: 30%"
 											aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
@@ -331,41 +388,25 @@
 							</div>
 						</div>
 					</div>
-
 					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
 						<div class="row justify-content-start pb-3">
 							<div class="col-md-12 heading-section ftco-animate">
-
 								<h1 class="big">About</h1>
 								<h2 class="mb-4">About Me</h2>
-
-								<p>I am a curious Computer Science and Engineering student with a strong interest in
-									exploring emerging technologies. My knowledge spans web development, software
-									engineering, artificial intelligence, and data science. I am continuously learning,
-									driven by a passion to apply my skills to solve real-world challenges. I am excited
-									to work on meaningful projects and further enhance my technical expertise.
-
+								<p>I am a curious and passionate Artificial Intelligence and Data Science student with a strong interest in emerging technologies. My skills span across Machine Learning, Data Science, Data Analyst, Python Developer and Artificial intelligence. I am continuously learning and motivated to apply my knowledge to solve real-world challenges. I look forward to working on meaningful projects that not only strengthen my technical expertise but also create a positive impact.
 								</p>
 								<ul class="about-info mt-4 px-md-0 px-2">
 									<li class="d-flex"><span>Profile:</span> <span>Student</span>
 									</li>
-									<li class="d-flex"><span>Domain:</span> <span>Computer Science and
-											Engineering</span></li>
+									<li class="d-flex"><span>Domain:</span> <span>Artificial Intelligence and
+											Data Science</span></li>
 									<li class="d-flex"><span>Education:</span> <span>Bachelor of Technology</span></li>
 									<li class="d-flex"><span>Language:</span> <span>Marathi, Hindi, English</span></li>
-									<li class="d-flex"><span>Other Skills:</span> <span>Git, GitHub</span></li>
-
-
 								</ul>
 							</div>
 						</div>
-
-
 						<div class="counter-wrap ftco-animate d-flex mt-md-3">
 							<div class="text">
-
-								<p><a href="https://www.linkedin.com/in/nachiket-shinde-a4b378276/"
-										class="btn btn-primary py-3 px-3">LinkedIn</a></p>
 							</div>
 						</div>
 					</div>
@@ -374,10 +415,46 @@
 		</div>
 	</section>
 
+	<section class="ftco-section skills-section" id="skills-section">
+		<div class="container">
+			<div class="row justify-content-center pb-5">
+				<div class="col-md-7 heading-section text-center ftco-animate">
+					<h2 class="mb-4">Skills</h2>
+					<div class="underline"></div>
+				</div>
+			</div>
+			<div class="skills-slider">
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/python.svg" alt="Python" class="skill-logo"><span>Python</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/pandas.svg" alt="Pandas" class="skill-logo"><span>Pandas</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/numpy.svg" alt="NumPy" class="skill-logo"><span>NumPy</span></div>
+				<div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Matplotlib_icon.svg" alt="Matplotlib" class="skill-logo"><span>Matplotlib</span></div>				
+				<div class="skill-item"><img src="https://logo.svgcdn.com/l/seaborn.svg" alt="Seaborn" class="skill-logo"><span>Seaborn</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/scikit-learn.svg" alt="Scikit-learn" class="skill-logo"><span>Scikit-learn</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/tensorflow.svg" alt="TensorFlow" class="skill-logo"><span>TensorFlow</span></div>
+				<div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Keras_logo.svg" alt="Keras" class="skill-logo"><span>Keras</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/pytorch.svg" alt="PyTorch" class="skill-logo"><span>PyTorch</span></div>
+				<div class="skill-item"><img src="https://www.svgrepo.com/show/40456/statistics.svg" alt="Statistics" class="skill-logo"><span>Statistics</span></div>
+				<div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Flask_logo.svg" alt="Flask" class="skill-logo"><span>Flask</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/django.svg" alt="Django" class="skill-logo"><span>Django</span></div>
+				<div class="skill-item"><img src="https://logo.svgcdn.com/l/streamlit.svg" alt="Streamlit" class="skill-logo"><span>Streamlit</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/sql.svg" alt="SQL" class="skill-logo"><span>SQL</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/opencv.svg" alt="OpenCV" class="skill-logo"><span>OpenCV</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/yolov8.svg" alt="YOLOv8" class="skill-logo"><span>YOLOv8</span></div>
+				<div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/en/0/01/Llama_logo.svg" alt="LLaMA" class="skill-logo"><span>LLaMA</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/powerbi.svg" alt="Power BI" class="skill-logo"><span>Power BI</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/tableau.svg" alt="Tableau" class="skill-logo"><span>Tableau</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/excel.svg" alt="MS Excel" class="skill-logo"><span>MS Excel</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/mysql.svg" alt="MySQL" class="skill-logo"><span>MySQL</span></div>
+				<div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/MongoDB_Logo.svg" alt="MongoDB" class="skill-logo"><span>MongoDB</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/algorithms.svg" alt="DSA" class="skill-logo"><span>DSA</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/html.svg" alt="HTML" class="skill-logo"><span>HTML</span></div>
+				<div class="skill-item"><img src="https://raw.githubusercontent.com/said7388/developer-portfolio/main/app/assets/svg/skills/css.svg" alt="CSS" class="skill-logo"><span>CSS</span></div>
+			</div>
 
+		</div>
+	</section>
 
-
-	<section class="ftco-section ftco-no-pb" id="resume-section">
+	<!-- <section class="ftco-section ftco-no-pb" id="resume-section">
 		<div class="container">
 			<div class="row justify-content-center pb-5">
 				<div class="col-md-10 heading-section text-center ftco-animate">
@@ -386,7 +463,7 @@
 					<p>Aspiring Computer Science Engineer | Web Development | Java | Python | C | AI & Machine Learning
 						Enthusiast</p>
 				</div>
-			</div>
+			</div> -->
 
 			<section class="ftco-section" id="project-section">
 				<div class="container">
@@ -399,48 +476,44 @@
 					<div class="row d-flex">
 						<div class="col-md-4 d-flex ftco-animate">
 							<div class="blog-entry justify-content-end">
-								<a href="https://nachiketstodos.netlify.app/"
-									class="block-20 zoom-effect" style="background-image: url('images/tood_project.png');">
+								<a href=""
+									class="block-20 zoom-effect" style="background-image: url('images/ml-forge_project.png');">
 								</a>
 								<div class="text mt-3 float-right d-block">
-									<h3 class="heading"><a href="https://github.com/Nachiket858/MyToDo-App.git">MyTask - Manage your todos at one place</a></h3>
-									<!-- <p>An application to manage tasks and todos efficiently. Add, edit, and track completed tasks using this easy-to-use tool.</p> -->
-									<p><a href="https://github.com/Nachiket858/MyToDo-App.git"class="btn btn-primary py-3 px-4">Code</a>
-									 <a href="https://nachiketstodos.netlify.app/"class="btn btn-white btn-outline-white py-3 px-4">Demo</a>
+									<h3 class="heading"><a href="https://github.com/shrihareepanchal/ML-FORGE">ML-FORGE Web Application</a></h3>
+									<p><a href="https://github.com/shrihareepanchal/ML-FORGE" class="btn btn-primary py-3 px-4">Code</a>
+									<!-- <a href="https://nachiketstodos.netlify.app/" class="btn btn-white btn-outline-white py-3 px-4">Demo</a> -->
 								</p>
 								</div>
 							</div>
 						</div>
-						
-						 
 						<div class="col-md-4 d-flex ftco-animate">
 							<div class="blog-entry justify-content-end">
-								<a href="#" class="block-20 zoom-effect" style="background-image: url('images/underCon.jpg');">
+								<a href="#" 
+									class="block-20 zoom-effect" style="background-image: url('images/Dashboard.png');">
 								</a>
 								<div class="text mt-3 float-right d-block">
-									<h3 class="heading"><a href="#">Under Construction</a></h3>
-									<p>This project is currently being developed and will be available soon.</p>
+									<h3 class="heading"><a href="https://github.com/shrihareepanchal/SocialSphere">SocialSphere-Real Time Chat Application</a></h3>
+									<p><a href="https://github.com/shrihareepanchal/SocialSphere" class="btn btn-primary py-3 px-4">Code</a>
+									</p>
 								</div>
 							</div>
 						</div>
-			
 						<div class="col-md-4 d-flex ftco-animate">
 							<div class="blog-entry justify-content-end">
-								<a href="#" class="block-20 zoom-effect" style="background-image: url('images/underCon.jpg');">
+								<a href="#" class="block-20 zoom-effect" style="background-image: url('images/detetion.png');">
 								</a>
 								<div class="text mt-3 float-right d-block">
-									<h3 class="heading"><a href="#">Under Construction</a></h3>
-									<p>This project is currently being developed and will be available soon.</p>
+									<h3 class="heading"><a href="https://github.com/shrihareepanchal/Helmet_Number_Plate_Detector">Helmate & Number Plate Detector</a></h3>
+									<p><a href="https://github.com/shrihareepanchal/Helmet_Number_Plate_Detector" class="btn btn-primary py-3 px-4">Code</a></p>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
 			</section>
-			
 
-
-			<div class="row">
+			<!-- <div class="row">
 				<h1 class="big-4">Certification</h1>
 				<div class="underline"></div>
 			</div>
@@ -456,7 +529,6 @@
 								href="https://drive.google.com/file/d/1w_J8K_I51bCxcg9cA7L14lqGA94aNqS-/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
@@ -467,7 +539,6 @@
 								href="https://drive.google.com/file/d/1_tXmjNY2dak4p07MMgZ2-9EuA6IPpoSh/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
@@ -478,7 +549,6 @@
 								href="https://drive.google.com/file/d/1zcW472UswR0nGRPhfuWZaWNvDG1l0oLl/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
@@ -489,7 +559,6 @@
 								href="https://drive.google.com/file/d/1FeVHlgT3w_wTGcwiMVlHYH6hqVqWSu0N/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
@@ -500,7 +569,6 @@
 								href="https://drive.google.com/file/d/1iJbMrDtmcE-BSQsb5qc4fZcF67FzP8VF/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
@@ -511,64 +579,45 @@
 								href="https://drive.google.com/file/d/12iD1f1HoA86bA4iH_pK3A8hGIJYMKE06/view?usp=sharing"
 								class="btn btn-primary py-3 px-3">view Certificate</a></p>
 					</div>
-
 				</div>
-
-
 			</div>
 
 			<br>
-			<br>
+			<br> -->
 
+	<section id="education-section" class="ftco-section">
+		<div class="container">
 			<div class="row">
-				<h1 class="big-4">Education</h1>
+			<h1 class="big-4">Education</h1>
 				<div class="underline"></div>
 			</div>
 			<br>
 
-			<div class="row">
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2022-Onwards</span>
-						<h2>B.Tech CSE</h2>
-						<span class="position">Dr. BATU</span>
-						<p class="mt-4">Grade: Grade: First class distinction.</p>
-					</div>
-				</div>
-
-				<div class="col-md-6">
-					<div class="resume-wrap ftco-animate">
-						<span class="date">2021-2022</span>
-						<h2>Higher Secondary School</h2>
-						<span class="position">Prabhat Highschool Nidhona</span>
-						<p class="mt-4">Grade: First class distinction.</p>
-					</div>
+		<div class="row">
+			<div class="col-md-6">
+				<div class="resume-wrap ftco-animate">
+					<span class="date">G.S.Mandal's Maharashtra Institute of Technology, Chh. Sambhajinagar</span>
+					<h2>B.Tech AI & DS (2023-2026)</h2>
+					<h5>CGPA - 8.88</h5>
 				</div>
 			</div>
-
-			<div class="row justify-content-center mt-5">
-				<div class="col-md-6 text-center ftco-animate">
-					<p><a href="https://drive.google.com/file/d/1u_ZoIBU_L18IPbP-v4XyigRczbgu3RwW/view?usp=sharing"
-							class="btn btn-primary py-4 px-5">Download CV</a></p>
+			<div class="col-md-6">
+				<div class="resume-wrap ftco-animate">
+					<span class="date">Puranmal Lahoti Govt. Polytechnic, Latur</span>
+					<h2>Diploma in Mechanical Engg (2020-2023)</h2>
+					<h5>Percentage - 85.78</h5>
 				</div>
 			</div>
 		</div>
-	</section>
-
-
-
-
+	</div>
+</section>
 
 	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
 		<div class="container">
 			<div class="row d-md-flex align-items-center">
-
-
-
 				<div class="">
 					<div class="block-18">
 						<div class="">
-							<!-- <strong class="number" data-number="500">0</strong> -->
 							<span></span>
 						</div>
 					</div>
@@ -577,23 +626,18 @@
 		</div>
 
 		<div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<!-- <div class="container"> -->
 			<div class="row justify-content-center">
 				<div class="col-md-7 ftco-animate text-center">
 					<h2>Find me on<span> Github </span> </h2>
 					<div class="heading">
-						<!-- <h4> I love to solve business problems &amp; uncover hidden data stories </h4> -->
 						<br>
-						<p><a href="https://github.com/Nachiket858" class="btn btn-primary py-3 px-5">GitHub</a>
+						<p><a href="https://github.com/shrihareepanchal" class="btn btn-primary py-3 px-5">GitHub</a>
 						</p>
 					</div>
 				</div>
 			</div>
-			<!-- </div> -->
 		</div>
 	</section>
-
-
 
 	<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
 		<div class="container">
@@ -606,7 +650,7 @@
 			</div>
 
 			<div class="row d-flex contact-info mb-5">
-				<div class="col-md-6 col-lg-3 d-flex ftco-animate">
+				<div class="col-md-8 col-lg-4 d-flex ftco-animate">
 					<div class="align-self-stretch box p-4 text-center">
 						<div class="icon d-flex align-items-center justify-content-center">
 							<span class="icon-map-signs"></span>
@@ -615,13 +659,13 @@
 						<p>Chh. Sambhajinagar, Maharashtra, India</p>
 					</div>
 				</div>
-				<div class="col-md-6 col-lg-3 d-flex ftco-animate">
+				<div class="col-md-7 col-lg-4 d-flex ftco-animate">
 					<div class="align-self-stretch box p-4 text-center">
 						<div class="icon d-flex align-items-center justify-content-center">
 							<span class="icon-phone2"></span>
 						</div>
 						<h3 class="mb-4">Contact Number</h3>
-						<p><a href="tel://8766055949">+91 8766055949</a></p>
+						<p><a href="tel://8766055949">+91 9764510463</a></p>
 					</div>
 				</div>
 				<div class="col-md-6 col-lg-3 d-flex ftco-animate">
@@ -630,10 +674,10 @@
 							<span class="icon-paper-plane"></span>
 						</div>
 						<h3 class="mb-4">Email Address</h3>
-						<p><a href="mailto:nachiketshinde2004@gmail.com">nachiketshinde2004@gmail.com</a></p>
+						<p><a href="mailto:nachiketshinde2004@gmail.com">shriharee0004@gmail.com</a></p>
 					</div>
 				</div>
-				<div class="col-md-6 col-lg-3 d-flex ftco-animate">
+				<!-- <div class="col-md-6 col-lg-3 d-flex ftco-animate">
 					<div class="align-self-stretch box p-4 text-center">
 						<div class="icon d-flex align-items-center justify-content-center">
 							<span class="icon-globe"></span>
@@ -643,7 +687,7 @@
 								href="https://drive.google.com/file/d/1u_ZoIBU_L18IPbP-v4XyigRczbgu3RwW/view?usp=sharing">Download</a>
 						</p>
 					</div>
-				</div>
+				</div> -->
 
 				<div class="container">
 					<br>
@@ -651,54 +695,44 @@
 					<div class="row justify-content-center">
 						<div class="col-md-7 ftco-animate text-center">
 							<h2>Have a<span> Question? </span> <a
-									href="https://docs.google.com/forms/d/e/1FAIpQLSexcDGX-5HjBzuZNuH7h4qUjQcQeJHtfVPCm9IUari612WrzA/viewform?usp=sf_link"
+									href="https://forms.gle/pgYaAUQYHWFR86TQ9"
 									class="btn btn-primary py-3 px-5">Click Here</a> </h2>
 						</div>
 					</div>
-					<br>
+					<br>`	
 					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
 						<li class="ftco-animate normal-txt">Find me on </li>
-
-						<li class="ftco-animate"><a href="https://www.linkedin.com/in/nachiket-shinde-a4b378276/"><span
+						<li class="ftco-animate"><a href="https://www.linkedin.com/in/shriharee-panchal-6413a8291"><span
 									class="icon-linkedin"></span></a></li>
 						<li class="ftco-animate"><a href="https://twitter.com"><span class="icon-twitter"></span></a>
 						</li>
-
 						<li class="ftco-animate"><a
-								href="https://www.instagram.com/nachiketshinde5949?igsh=MWh6aWc4cnVsbnc5ZQ=="><span
+								href="https://www.instagram.com/shreepanchal_004/?hl=en"><span
 									class="icon-instagram"></span></a></li>
 					</ul>
 					<br>
 				</div>
 			</div>
+		</div>
 	</section>
-
-
-
 
 	<footer class="ftco-footer ftco-section">
 		<div class="container">
 			<div class="row">
 				<div class="col-md-12 text-center">
-
-					<p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-						Copyright &copy;
+					<p>Copyright &copy;
 						<script>document.write(new Date().getFullYear());</script> All rights reserved
-						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
 					</p>
 				</div>
 			</div>
 		</div>
 	</footer>
 
-
-	<!-- loader -->
 	<div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px">
 			<circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee" />
 			<circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10"
 				stroke="#F96D00" />
 		</svg></div>
-
 
 	<script src="js/jquery.min.js"></script>
 	<script src="js/jquery-migrate-3.0.1.min.js"></script>
